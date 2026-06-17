@@ -1,0 +1,63 @@
+{
+  "name": "hermes-companion",
+  "productName": "Hermes Companion",
+  "version": "1.0.0",
+  "description": "Native desktop client for your Hermes agent — chat with your server brain and let it control this computer.",
+  "homepage": "https://github.com/matthewbunn/hermes-companion-desktop",
+  "author": {
+    "name": "matthewbunn"
+  },
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:all": "electron-builder --linux AppImage deb snap flatpak"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.matthewbunn.hermescompanion",
+    "productName": "Hermes Companion",
+    "copyright": "Copyright © 2026 matthewbunn",
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Network",
+      "synopsis": "Chat with your Hermes agent and let it control this computer",
+      "description": "Native desktop client for a self-hosted Hermes agent. Chat with your one server brain (same memory/sessions everywhere) and grant it controlled access to this computer — screenshots, shell, files, mouse/keyboard — gated by a readonly/ask/auto permission model.",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "matthewbunn <matthewbunn@users.noreply.github.com>"
+    },
+    "appImage": {
+      "artifactName": "HermesCompanion-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6"
+      ]
+    },
+    "snap": {
+      "grade": "stable",
+      "confinement": "classic",
+      "summary": "Chat with your Hermes agent and let it control this computer"
+    }
+  }
+}

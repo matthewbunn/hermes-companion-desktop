@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>Hermes Companion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Login overlay -->
+  <div id="login" class="overlay hidden">
+    <div class="login-card">
+      <div class="brand-big">☤</div>
+      <h1>Hermes Companion</h1>
+      <p class="muted">Connect to your server brain.</p>
+      <label>Companion URL</label>
+      <input id="login-url" type="text" placeholder="http://your-companion-host:8410" />
+      <label>Password</label>
+      <input id="login-pass" type="password" placeholder="companion password" />
+      <button id="login-btn" class="primary">Connect</button>
+      <div id="login-err" class="error"></div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="brand"><span class="caduceus">☤</span><span class="brand-name">Hermes</span></div>
+      <button class="nav active" data-view="chat"><span class="ico">💬</span>Chat</button>
+      <button class="nav" data-view="laptop"><span class="ico">🖥️</span>This Computer</button>
+      <button class="nav" data-view="settings"><span class="ico">⚙️</span>Settings</button>
+      <div class="sidebar-foot">
+        <div class="dot-row"><span id="conn-dot" class="dot"></span><span id="conn-label" class="muted">…</span></div>
+      </div>
+    </nav>
+
+    <!-- Chat view -->
+    <section id="view-chat" class="view active">
+      <header class="topbar"><h2>Chat</h2><span id="model-tag" class="tag"></span></header>
+      <div id="messages" class="messages"></div>
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message your agent…  (it can act on this computer — try “take a screenshot of my laptop”)"></textarea>
+        <button id="send" class="primary">Send</button>
+      </div>
+    </section>
+
+    <!-- Laptop view -->
+    <section id="view-laptop" class="view">
+      <header class="topbar"><h2>This Computer</h2><span id="poller-tag" class="tag"></span></header>
+      <div class="panel">
+        <h3>Permission mode</h3>
+        <p class="muted">Controls what the agent may do on this computer. Like Claude Code's modes.</p>
+        <div class="modes">
+          <button class="mode" data-mode="readonly"><b>Read-only</b><span>Look only — screenshots, read files. No input, shell, or writes.</span></button>
+          <button class="mode" data-mode="ask"><b>Ask</b><span>Input flows freely; destructive actions (shell, writes) prompt you on screen.</span></button>
+          <button class="mode" data-mode="auto"><b>Auto</b><span>Full control, no prompts. Like bypass permissions.</span></button>
+        </div>
+        <h3>Agent runner</h3>
+        <div class="dot-row"><span id="poller-dot" class="dot"></span><span id="poller-state" class="muted">…</span>
+          <button id="poller-restart" class="ghost small">Restart</button></div>
+        <h3>Recent activity</h3>
+        <pre id="laptop-log" class="log">…</pre>
+      </div>
+    </section>
+
+    <!-- Settings view -->
+    <section id="view-settings" class="view">
+      <header class="topbar"><h2>Settings</h2></header>
+      <div class="panel">
+        <h3>Connection</h3>
+        <label>Companion URL</label>
+        <input id="set-url" type="text" />
+        <label>Password</label>
+        <input id="set-pass" type="password" placeholder="(unchanged)" />
+        <button id="set-save" class="primary">Save & reconnect</button>
+        <div id="set-msg" class="muted"></div>
+        <h3>About</h3>
+        <p class="muted">Hermes Companion — a native window into your one Hermes agent, plus controlled access to this computer.
+          <a href="#" id="repo-link">Project page</a></p>
+        <p class="muted" id="ver"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
