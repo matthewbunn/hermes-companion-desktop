@@ -1,5 +1,15 @@
 'use strict'
 const { app, BrowserWindow, ipcMain, Tray, Menu, Notification, shell, nativeImage } = require('electron')
+
+// Linux: Ubuntu 24.04+ restricts unprivileged user namespaces, which breaks
+// Chromium's sandbox when the app runs from an extracted AppImage (the SUID
+// sandbox helper is lost on extraction). Disable the sandbox on Linux so the
+// app launches on these systems. (.deb installs ship a SUID helper and are
+// unaffected, but disabling here is harmless and keeps one code path.)
+if (process.platform === 'linux') {
+  app.commandLine.appendSwitch('no-sandbox')
+}
+
 const path = require('node:path')
 const fs = require('node:fs')
 const os = require('node:os')
